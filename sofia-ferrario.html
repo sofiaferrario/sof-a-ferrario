@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sofía Ferrario — Digital Marketing Leader. B2B campaigns, marketing automation, performance and growth across LATAM, US & EU." />
+  <meta name="keywords" content="marketing digital, B2B, marketing automation, Marketo, Salesforce, performance marketing, LinkedIn Ads, Google Ads, Sofía Ferrario" />
+  <meta property="og:title" content="Sofía Ferrario — Digital Marketing Leader" />
+  <meta property="og:description" content="Turning strategy into revenue. B2B specialist in automation and growth." />
+  <meta property="og:type" content="website" />
+  <title>Sofía Ferrario — Digital Marketing Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:          #F8F7FF;
+      --bg-card:     #FFFFFF;
+      --navy:        #1E1A50;
+      --navy-light:  #2D2870;
+      --violet:      #6C63FF;
+      --violet-soft: #EAE8FF;
+      --violet-mid:  #B8B3FF;
+      --text:        #0D0B1E;
+      --muted:       #6B6890;
+      --border:      #E4E2F5;
+      --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+      --sp:          clamp(72px, 9vw, 112px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+    .reveal.in  { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 62px; display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 56px);
+      transition: background .3s, box-shadow .3s;
+    }
+    nav.scrolled {
+      background: rgba(248,247,255,.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px; color: var(--navy); letter-spacing: -.03em; }
+    .nav-center { display: flex; gap: 32px; list-style: none; }
+    .nav-center a { font-size: 13px; font-weight: 500; color: var(--muted); transition: color .2s; position: relative; }
+    .nav-center a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1.5px; background:var(--violet); transition: width .22s var(--ease); }
+    .nav-center a:hover { color: var(--navy); }
+    .nav-center a:hover::after { width: 100%; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex; align-items: center; gap: 2px;
+      background: var(--violet-soft);
+      border-radius: 100px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+    .lang-btn {
+      font-size: 11px; font-weight: 700; letter-spacing: .04em;
+      padding: 5px 11px; border-radius: 100px; border: none;
+      cursor: pointer; background: transparent; color: var(--muted);
+      transition: background .2s, color .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .lang-btn.active { background: var(--navy); color: #fff; }
+
+    .nav-cta {
+      font-size: 13px; font-weight: 600; color: #fff;
+      background: var(--navy); padding: 9px 22px; border-radius: 100px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--violet); transform: translateY(-1px); }
+
+    /* hamburger */
+    .ham { display:none; flex-direction:column; gap:5px; cursor:pointer; border:none; background:none; padding:4px; }
+    .ham span { display:block; width:22px; height:2px; background:var(--navy); border-radius:2px; transition: transform .28s, opacity .28s; }
+    .ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity:0; }
+    .ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mob-menu {
+      display:none; position:fixed; inset:62px 0 0; background:rgba(248,247,255,.97);
+      backdrop-filter:blur(16px); z-index:199; flex-direction:column;
+      align-items:center; justify-content:center; gap:36px;
+    }
+    .mob-menu.open { display:flex; }
+    .mob-menu a { font-family:'Syne',sans-serif; font-size:26px; font-weight:700; color:var(--navy); transition:color .2s; }
+    .mob-menu a:hover { color:var(--violet); }
+    .mob-lang { display:flex; gap:8px; }
+    .mob-lang button { font-size:13px; font-weight:700; padding:8px 20px; border-radius:100px; border:2px solid var(--border); background:transparent; cursor:pointer; color:var(--muted); font-family:'Inter',sans-serif; transition:all .2s; }
+    .mob-lang button.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+
+    @media (max-width:768px) {
+      .nav-center, .nav-cta, .lang-toggle { display:none; }
+      .ham { display:flex; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; display:flex; align-items:center;
+      padding-top: 62px; position:relative; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; pointer-events:none; overflow:hidden;
+    }
+    /* Signature: animated performance chart rising diagonally */
+    .hero-chart {
+      position:absolute; right: -4%; bottom: 8%;
+      width: clamp(320px, 48%, 580px); opacity: .055;
+    }
+    .hero-blob {
+      position:absolute; width:560px; height:560px; border-radius:50%;
+      background: radial-gradient(circle, var(--violet) 0%, transparent 68%);
+      opacity:.065; top:-140px; right:-80px;
+      animation: blob 9s ease-in-out infinite;
+    }
+    @keyframes blob { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-24px,18px) scale(1.04);} }
+
+    .hero-inner {
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items:center; width:100%;
+      padding: clamp(56px,8vw,96px) 0;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px; margin-bottom:24px;
+    }
+    .live-dot {
+      width:7px; height:7px; border-radius:50%; background:var(--violet);
+      animation: live 2.2s ease-in-out infinite;
+    }
+    @keyframes live { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.5);opacity:.5;} }
+    .hero-eyebrow span { font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--violet); }
+    .hero-name {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size: clamp(40px, 5.5vw, 68px);
+      line-height:1; letter-spacing:-.03em; color:var(--navy);
+      margin-bottom:6px;
+    }
+    .hero-title {
+      font-family:'Syne',sans-serif; font-weight:400;
+      font-size: clamp(18px, 2.5vw, 28px);
+      color:var(--violet); letter-spacing:-.02em; margin-bottom:20px;
+    }
+    .hero-claim {
+      font-size:15.5px; line-height:1.7; color:var(--muted);
+      max-width:430px; margin-bottom:36px;
+    }
+    .hero-claim strong { color:var(--navy); font-weight:600; }
+    .hero-ctas { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-p {
+      font-size:14px; font-weight:600; color:#fff; background:var(--navy);
+      padding:12px 26px; border-radius:100px; border:2px solid var(--navy);
+      transition: background .2s, transform .15s; display:inline-block;
+    }
+    .btn-p:hover { background:var(--violet); border-color:var(--violet); transform:translateY(-2px); }
+    .btn-s {
+      font-size:14px; font-weight:600; color:var(--navy);
+      background:transparent; padding:12px 26px; border-radius:100px;
+      border:2px solid var(--border); transition: border-color .2s, color .2s, transform .15s;
+      display:inline-block;
+    }
+    .btn-s:hover { border-color:var(--violet); color:var(--violet); transform:translateY(-2px); }
+
+    /* Stats cluster */
+    .stat-cluster { display:flex; flex-direction:column; gap:14px; }
+    .stat-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .stat-card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:18px; padding:22px 24px;
+      transition: transform .25s var(--ease), box-shadow .25s;
+    }
+    .stat-card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(108,99,255,.1); }
+    .stat-card.dark { background:var(--navy); border-color:var(--navy); }
+    .stat-badge {
+      font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--violet); background:var(--violet-soft);
+      padding:3px 9px; border-radius:100px; display:inline-block; margin-bottom:9px;
+    }
+    .stat-card.dark .stat-badge { color:rgba(255,255,255,.75); background:rgba(255,255,255,.1); }
+    .stat-num {
+      font-family:'Syne',sans-serif; font-weight:800; font-size:34px;
+      line-height:1; letter-spacing:-.03em; color:var(--navy); margin-bottom:5px;
+    }
+    .stat-card.dark .stat-num { color:var(--violet-mid); }
+    .stat-lbl { font-size:11.5px; font-weight:500; color:var(--muted); line-height:1.45; }
+    .stat-card.dark .stat-lbl { color:rgba(255,255,255,.45); }
+
+    @media (max-width:860px) {
+      .hero-inner { grid-template-columns:1fr; gap:48px; }
+      .stat-cluster { max-width:420px; }
+    }
+    @media (max-width:460px) { .stat-row-2 { grid-template-columns:1fr; } }
+
+    /* ── SECTION SHARED ── */
+    .sec-label {
+      font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--muted); display:flex; align-items:center; gap:12px; margin-bottom:44px;
+    }
+    .sec-label::after { content:''; flex:1; height:1px; background:var(--border); max-width:72px; }
+    .tag {
+      display:inline-block; font-size:11px; font-weight:600; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--violet); background:var(--violet-soft);
+      padding:5px 12px; border-radius:100px;
+    }
+
+    /* ── SOBRE MÍ ── */
+    #sobre { padding: var(--sp) 0; border-top:1px solid var(--border); }
+    .sobre-grid { display:grid; grid-template-columns:1fr 2fr; gap:72px; align-items:start; }
+    .sobre-h2 {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size: clamp(28px, 3.5vw, 44px);
+      letter-spacing:-.03em; color:var(--navy); line-height:1.1;
+    }
+    .sobre-h2 em { font-style:normal; color:var(--violet); }
+    .sobre-right p { font-size:16px; line-height:1.75; color:var(--muted); margin-bottom:18px; }
+    .sobre-right p:last-of-type { margin-bottom:0; }
+    .sobre-right p strong { color:var(--navy); font-weight:600; }
+    .sobre-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:28px; }
+    @media (max-width:720px) { .sobre-grid { grid-template-columns:1fr; gap:28px; } }
+
+    /* ── EXPERIENCIA ── */
+    #exp {
+      padding: var(--sp) 0;
+      background:var(--bg-card);
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+    }
+    .timeline { position:relative; display:flex; flex-direction:column; }
+    .timeline::before {
+      content:''; position:absolute; left:11px; top:8px; bottom:8px;
+      width:1.5px; background:linear-gradient(to bottom, var(--violet), var(--border));
+    }
+    .t-item { display:grid; grid-template-columns:24px 1fr; gap:22px; padding-bottom:32px; }
+    .t-item:last-child { padding-bottom:0; }
+    .t-dot-col { display:flex; flex-direction:column; align-items:center; padding-top:5px; }
+    .t-dot {
+      width:12px; height:12px; border-radius:50%; border:2.5px solid var(--violet);
+      background:var(--bg-card); flex-shrink:0; z-index:1; position:relative;
+      transition: background .22s, transform .22s;
+    }
+    .t-item:hover .t-dot { background:var(--violet); transform:scale(1.3); }
+    .t-card {
+      background:var(--bg); border:1px solid var(--border); border-radius:16px;
+      padding:24px 28px; transition: box-shadow .25s, transform .25s var(--ease);
+    }
+    .t-item:hover .t-card { box-shadow:0 8px 28px rgba(108,99,255,.08); transform:translateX(4px); }
+    .t-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+    .t-role { font-family:'Syne',sans-serif; font-weight:700; font-size:16px; color:var(--navy); letter-spacing:-.02em; }
+    .t-date { font-size:11.5px; font-weight:500; color:var(--muted); padding-top:3px; white-space:nowrap; }
+    .t-company { font-size:13px; font-weight:600; color:var(--violet); margin-bottom:14px; }
+    .t-bullets { list-style:none; display:flex; flex-direction:column; gap:7px; }
+    .t-bullets li {
+      font-size:13.5px; color:var(--muted); line-height:1.6;
+      padding-left:14px; position:relative;
+    }
+    .t-bullets li::before {
+      content:''; position:absolute; left:0; top:9px;
+      width:5px; height:5px; border-radius:50%; background:var(--violet-mid);
+    }
+    .t-bullets li strong { color:var(--navy); font-weight:600; }
+    @media (max-width:560px) {
+      .t-card { padding:18px 20px; }
+      .timeline::before { left:9px; }
+      .t-item { grid-template-columns:20px 1fr; gap:14px; }
+    }
+
+    /* ── SKILLS ── */
+    #skills { padding: var(--sp) 0; }
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:48px; }
+    .sk-card {
+      background:var(--bg-card); border:1px solid var(--border); border-radius:20px;
+      padding:28px 24px; transition: transform .25s var(--ease), box-shadow .25s;
+    }
+    .sk-card:hover { transform:translateY(-5px); box-shadow:0 18px 44px rgba(108,99,255,.09); }
+    .sk-icon {
+      width:42px; height:42px; border-radius:12px; background:var(--violet-soft);
+      display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:16px;
+    }
+    .sk-card h3 {
+      font-family:'Syne',sans-serif; font-weight:700; font-size:15px;
+      color:var(--navy); margin-bottom:16px; letter-spacing:-.02em;
+    }
+    .sk-list { display:flex; flex-direction:column; gap:10px; }
+    .sk-item { display:flex; flex-direction:column; gap:4px; }
+    .sk-name { font-size:12.5px; font-weight:500; color:var(--text); display:flex; justify-content:space-between; }
+    .sk-name span { color:var(--muted); font-weight:400; }
+    .sk-track { height:3px; background:var(--border); border-radius:3px; overflow:hidden; }
+    .sk-fill {
+      height:100%; border-radius:3px;
+      background:linear-gradient(90deg, var(--violet), var(--violet-mid));
+      transform:scaleX(0); transform-origin:left;
+      transition: transform .85s var(--ease);
+    }
+    .sk-fill.go { transform:scaleX(1); }
+
+    /* Tools */
+    .tools-h {
+      font-family:'Syne',sans-serif; font-weight:700; font-size:18px;
+      color:var(--navy); margin-bottom:20px; letter-spacing:-.02em;
+    }
+    .tools-wrap { display:grid; grid-template-columns:repeat(auto-fill,minmax(138px,1fr)); gap:10px; }
+    .tool {
+      display:flex; align-items:center; gap:9px;
+      background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+      padding:11px 15px; font-size:13px; font-weight:500; color:var(--navy);
+      transition: border-color .2s, transform .2s, box-shadow .2s; cursor:default;
+    }
+    .tool:hover { border-color:var(--violet); transform:translateY(-2px); box-shadow:0 6px 18px rgba(108,99,255,.09); }
+    .tool-dot { width:7px; height:7px; border-radius:50%; background:var(--violet); flex-shrink:0; }
+    @media (max-width:720px) { .skills-grid { grid-template-columns:1fr; } }
+
+    /* ── CASOS ── */
+    #casos { padding: var(--sp) 0; background:var(--navy); }
+    #casos .sec-label { color:rgba(255,255,255,.35); }
+    #casos .sec-label::after { background:rgba(255,255,255,.1); }
+    .casos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .caso {
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+      border-radius:20px; padding:28px 24px; display:flex; flex-direction:column; gap:18px;
+      transition: background .25s, border-color .25s, transform .25s var(--ease);
+    }
+    .caso:hover { background:rgba(108,99,255,.12); border-color:rgba(108,99,255,.3); transform:translateY(-4px); }
+    .caso-n { font-family:'Syne',sans-serif; font-weight:800; font-size:12px; letter-spacing:.1em; color:var(--violet-mid); }
+    .caso-title { font-family:'Syne',sans-serif; font-weight:700; font-size:17px; color:#fff; letter-spacing:-.02em; line-height:1.3; }
+    .caso-steps { display:flex; flex-direction:column; gap:11px; }
+    .caso-step { display:flex; gap:10px; align-items:flex-start; }
+    .step-tag {
+      font-size:9.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--violet-mid); background:rgba(108,99,255,.18);
+      padding:3px 9px; border-radius:100px; white-space:nowrap; margin-top:2px;
+    }
+    .step-txt { font-size:13px; color:rgba(255,255,255,.55); line-height:1.6; }
+    .caso-result {
+      background:rgba(108,99,255,.15); border:1px solid rgba(108,99,255,.22);
+      border-radius:12px; padding:15px 18px;
+    }
+    .res-num {
+      font-family:'Syne',sans-serif; font-weight:800; font-size:26px;
+      color:var(--violet-mid); letter-spacing:-.03em; line-height:1;
+    }
+    .res-lbl { font-size:11.5px; color:rgba(255,255,255,.45); margin-top:4px; }
+    @media (max-width:860px) { .casos-grid { grid-template-columns:1fr; max-width:440px; } }
+
+    /* ── CONTACTO ── */
+    #contacto { padding: var(--sp) 0; border-top:1px solid var(--border); text-align:center; }
+    .contacto-inner { max-width:580px; margin:0 auto; }
+    .cta-eye { font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--violet); margin-bottom:14px; }
+    .cta-h2 {
+      font-family:'Syne',sans-serif; font-weight:800;
+      font-size:clamp(30px,5vw,50px); letter-spacing:-.03em; color:var(--navy);
+      line-height:1.1; margin-bottom:18px;
+    }
+    .cta-h2 em { font-style:normal; color:var(--violet); }
+    .cta-sub { font-size:15px; color:var(--muted); line-height:1.7; margin-bottom:36px; }
+    .cta-links { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .cta-link {
+      display:inline-flex; align-items:center; gap:9px; font-size:14px; font-weight:600;
+      color:var(--navy); background:var(--bg-card); border:1px solid var(--border);
+      padding:12px 22px; border-radius:100px;
+      transition: border-color .2s, color .2s, box-shadow .2s, transform .2s;
+    }
+    .cta-link:hover { border-color:var(--violet); color:var(--violet); box-shadow:0 8px 22px rgba(108,99,255,.12); transform:translateY(-2px); }
+    .cta-link svg { width:17px; height:17px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top:1px solid var(--border); padding:26px clamp(20px,5vw,56px);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    footer p { font-size:12.5px; color:var(--muted); }
+    footer a { color:var(--violet); }
+
+    /* ── SCROLL TOP ── */
+    .go-top {
+      position:fixed; bottom:28px; right:28px; width:42px; height:42px;
+      border-radius:50%; background:var(--navy); border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none; transition: opacity .3s, transform .25s, background .2s;
+      z-index:50;
+    }
+    .go-top.show { opacity:1; pointer-events:auto; }
+    .go-top:hover { transform:translateY(-3px); background:var(--violet); }
+    .go-top svg { color:#fff; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">SF</a>
+  <ul class="nav-center">
+    <li><a href="#sobre"    data-i="nav_sobre">Sobre mí</a></li>
+    <li><a href="#exp"      data-i="nav_exp">Experiencia</a></li>
+    <li><a href="#skills"   data-i="nav_skills">Skills</a></li>
+    <li><a href="#casos"    data-i="nav_casos">Proyectos</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+      <button class="lang-btn"        id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <a href="#contacto" class="nav-cta" data-i="nav_cta">Contactar</a>
+  </div>
+  <button class="ham" id="ham" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="#sobre"    onclick="closeMob()" data-i="nav_sobre">Sobre mí</a>
+  <a href="#exp"      onclick="closeMob()" data-i="nav_exp">Experiencia</a>
+  <a href="#skills"   onclick="closeMob()" data-i="nav_skills">Skills</a>
+  <a href="#casos"    onclick="closeMob()" data-i="nav_casos">Proyectos</a>
+  <a href="#contacto" onclick="closeMob()" data-i="nav_cta">Contactar</a>
+  <div class="mob-lang">
+    <button class="active" onclick="setLang('es');closeMob()" id="mob-es">ES</button>
+    <button onclick="setLang('en');closeMob()" id="mob-en">EN</button>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-blob"></div>
+    <!-- Signature: rising performance graph -->
+    <svg class="hero-chart" viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="0,380 100,310 200,260 310,180 420,110 560,50" stroke="#6C63FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="0,420 100,360 200,300 310,230 420,170 560,100" stroke="#6C63FF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="0"   cy="380" r="5" fill="#6C63FF"/>
+      <circle cx="100" cy="310" r="5" fill="#6C63FF"/>
+      <circle cx="200" cy="260" r="5" fill="#6C63FF"/>
+      <circle cx="310" cy="180" r="5" fill="#6C63FF"/>
+      <circle cx="420" cy="110" r="5" fill="#6C63FF"/>
+      <circle cx="560" cy="50"  r="7" fill="#6C63FF"/>
+      <line x1="0" y1="50"  x2="560" y2="50"  stroke="#6C63FF" stroke-width=".4" stroke-dasharray="6 6"/>
+      <line x1="0" y1="180" x2="560" y2="180" stroke="#6C63FF" stroke-width=".4" stroke-dasharray="6 6"/>
+      <line x1="0" y1="310" x2="560" y2="310" stroke="#6C63FF" stroke-width=".4" stroke-dasharray="6 6"/>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow reveal">
+          <span class="live-dot"></span>
+          <span data-i="hero_available">Disponible para nuevos proyectos</span>
+        </div>
+        <h1 class="hero-name reveal d1">Sofía<br>Ferrario</h1>
+        <p class="hero-title reveal d2" data-i="hero_title">Digital Marketing Leader</p>
+        <p class="hero-claim reveal d3"><span data-i="hero_claim">Convierto <strong>estrategia en revenue</strong>. Más de 7 años liderando campañas B2B, automatización de marketing y growth para mercados de EE. UU., Europa y LATAM.</span></p>
+        <div class="hero-ctas reveal d4">
+          <a href="#exp"      class="btn-p" data-i="hero_cta1">Ver experiencia</a>
+          <a href="#contacto" class="btn-s" data-i="hero_cta2">Contactar</a>
+        </div>
+      </div>
+
+      <div class="stat-cluster reveal d2">
+        <div class="stat-row-2">
+          <div class="stat-card">
+            <div class="stat-badge" data-i="stat1_badge">Trayectoria</div>
+            <div class="stat-num">7+</div>
+            <div class="stat-lbl" data-i="stat1_lbl">años en marketing digital B2B</div>
+          </div>
+          <div class="stat-card dark">
+            <div class="stat-badge" data-i="stat2_badge">Mercados</div>
+            <div class="stat-num">3</div>
+            <div class="stat-lbl" data-i="stat2_lbl">regiones: LATAM, EE. UU. y Europa</div>
+          </div>
+        </div>
+        <div class="stat-row-2">
+          <div class="stat-card">
+            <div class="stat-badge" data-i="stat3_badge">Stack</div>
+            <div class="stat-num">10+</div>
+            <div class="stat-lbl" data-i="stat3_lbl">herramientas de marketing tech</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-badge" data-i="stat4_badge">Foco</div>
+            <div class="stat-num">ROI</div>
+            <div class="stat-lbl" data-i="stat4_lbl">métricas, performance y resultados de negocio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOBRE MÍ ── -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="reveal">
+        <p class="sec-label" data-i="sec_sobre">Sobre mí</p>
+        <h2 class="sobre-h2" data-i="sobre_h2">Data‑driven<br>por <em>naturaleza</em></h2>
+      </div>
+      <div class="reveal d1">
+        <p data-i="sobre_p1">Soy Sofía Ferrario, Líder de Marketing Digital con más de 7 años de experiencia construyendo estrategias omnicanal que conectan marca, demanda y negocio. Me especializo en ecosistemas <strong>B2B complejos</strong>, donde cada campaña necesita hablarle tanto a un director de IT como a un CFO.</p>
+        <p data-i="sobre_p2">Mi enfoque combina pensamiento estratégico con ejecución técnica: diseño <strong>funnels de conversión completos</strong>, implemento flujos de automatización en Marketo + Salesforce, y traduzco métricas en narrativas de impacto para el directorio.</p>
+        <p data-i="sobre_p3">Actualmente liderando marketing digital en <strong>EPAM NEORIS</strong> para el mercado Ibero-Americano, con foco en campañas de demanda calificada y posicionamiento de marca en IA y transformación digital.</p>
+        <div class="sobre-tags">
+          <span class="tag">Estrategia B2B</span>
+          <span class="tag">Performance</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Data & Analytics</span>
+          <span class="tag">Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCIA ── -->
+<section id="exp">
+  <div class="container">
+    <p class="sec-label reveal" data-i="sec_exp">Experiencia</p>
+    <div class="timeline">
+
+      <div class="t-item reveal">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e1_role">Líder de Marketing Digital</p>
+            <span class="t-date" data-i="e1_date">Feb 2025 – Presente</span>
+          </div>
+          <p class="t-company">EPAM NEORIS</p>
+          <ul class="t-bullets">
+            <li data-i="e1_b1">Liderazgo de estrategia omnicanal (Social, Paid, Web) para campañas globales de IA y transformación digital.</li>
+            <li data-i="e1_b2">Diseño de funnels de conversión end-to-end orientados a <strong>generación de demanda calificada</strong> en el mercado Ibero-Americano.</li>
+            <li data-i="e1_b3">Gestión de performance: monitoreo de ROI, atribución multicanal y optimización continua basada en datos.</li>
+            <li data-i="e1_b4">Producción de thought leadership y contenido estratégico en LinkedIn Ads y Google Ads.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal d1">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e2_role">Líder de Marketing Digital</p>
+            <span class="t-date" data-i="e2_date">Ago 2024 – Feb 2025</span>
+          </div>
+          <p class="t-company">Rizobacter</p>
+          <ul class="t-bullets">
+            <li data-i="e2_b1">Implementación de flujos de <strong>Marketing Automation (Marketo + Salesforce)</strong> para nutrición global de base de datos.</li>
+            <li data-i="e2_b2">Diseño de modelos de <strong>lead scoring y nurturing</strong> que mejoraron la conversión marketing → ventas.</li>
+            <li data-i="e2_b3">Tableros de control con KPIs estratégicos (CAC, LTV, ROAS) presentados a nivel directivo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal d2">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e3_role">Responsable de Comunicación y Marketing Internacional</p>
+            <span class="t-date" data-i="e3_date">May 2022 – Feb 2025</span>
+          </div>
+          <p class="t-company">Rizobacter</p>
+          <ul class="t-bullets">
+            <li data-i="e3_b1">Dirección de estrategia de marketing y comunicación para <strong>EE. UU., Europa y LATAM</strong>.</li>
+            <li data-i="e3_b2">Full-funnel: captación, nutrición y seguimiento de leads internacionales con CRM y Automation.</li>
+            <li data-i="e3_b3">Coordinación de eventos internacionales y activos de comunicación para soporte de ventas globales.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal d3">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e4_role">Analista de Comunicación y Marketing Internacional</p>
+            <span class="t-date" data-i="e4_date">Dic 2020 – May 2022</span>
+          </div>
+          <p class="t-company">Rizobacter</p>
+          <ul class="t-bullets">
+            <li data-i="e4_b1">Soporte en estrategia digital, SEM, relaciones públicas y métricas de campaña en mercados internacionales.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal d4">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e5_role">Especialista en Gestión de Ventas & Analista de Marketing</p>
+            <span class="t-date" data-i="e5_date">Sep 2019 – Dic 2020</span>
+          </div>
+          <p class="t-company">Dell Technologies</p>
+          <ul class="t-bullets">
+            <li data-i="e5_b1">Gestión de relaciones comerciales con distribuidores y retailers; análisis de ventas y ROI.</li>
+            <li data-i="e5_b2">Planificación de eventos, seguimiento de oportunidades y comunicación digital para el equipo comercial.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-dot-col"><div class="t-dot"></div></div>
+        <div class="t-card">
+          <div class="t-head">
+            <p class="t-role" data-i="e6_role">Analista de Marketing</p>
+            <span class="t-date" data-i="e6_date">Feb – Jul 2019</span>
+          </div>
+          <p class="t-company">ESIC Business & Marketing School · Madrid</p>
+          <ul class="t-bullets">
+            <li data-i="e6_b1">Creación de contenido web, newsletter y estrategia de redes sociales para institución educativa en España.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="container">
+    <p class="sec-label reveal" data-i="sec_skills">Skills</p>
+    <div class="skills-grid">
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">📊</div>
+        <h3 data-i="sk1_title">Performance & Paid</h3>
+        <div class="sk-list">
+          <div class="sk-item"><div class="sk-name">Google Ads<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".92"></div></div></div>
+          <div class="sk-item"><div class="sk-name">LinkedIn Ads<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".90"></div></div></div>
+          <div class="sk-item"><div class="sk-name">Meta Ads<span data-i="advanced">Advanced</span></div><div class="sk-track"><div class="sk-fill" data-w=".80"></div></div></div>
+          <div class="sk-item"><div class="sk-name">SEO / SEM<span data-i="advanced">Advanced</span></div><div class="sk-track"><div class="sk-fill" data-w=".82"></div></div></div>
+        </div>
+      </div>
+
+      <div class="sk-card reveal d1">
+        <div class="sk-icon">⚙️</div>
+        <h3 data-i="sk2_title">Automation & CRM</h3>
+        <div class="sk-list">
+          <div class="sk-item"><div class="sk-name">Marketo<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".90"></div></div></div>
+          <div class="sk-item"><div class="sk-name">Salesforce<span data-i="advanced">Advanced</span></div><div class="sk-track"><div class="sk-fill" data-w=".80"></div></div></div>
+          <div class="sk-item"><div class="sk-name">Lead Scoring<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".93"></div></div></div>
+          <div class="sk-item"><div class="sk-name">Email Marketing<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".95"></div></div></div>
+        </div>
+      </div>
+
+      <div class="sk-card reveal d2">
+        <div class="sk-icon">📈</div>
+        <h3 data-i="sk3_title">Analytics & Estrategia</h3>
+        <div class="sk-list">
+          <div class="sk-item"><div class="sk-name">Data Analytics<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".88"></div></div></div>
+          <div class="sk-item"><div class="sk-name">KPI Reporting<span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".92"></div></div></div>
+          <div class="sk-item"><div class="sk-name"><span data-i="sk3_b3n">Estrategia B2B</span><span data-i="expert">Expert</span></div><div class="sk-track"><div class="sk-fill" data-w=".95"></div></div></div>
+          <div class="sk-item"><div class="sk-name">Content Strategy<span data-i="advanced">Advanced</span></div><div class="sk-track"><div class="sk-fill" data-w=".85"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="tools-h" data-i="tools_h">Stack de herramientas</p>
+      <div class="tools-wrap">
+        <div class="tool"><span class="tool-dot"></span>Marketo</div>
+        <div class="tool"><span class="tool-dot"></span>Salesforce</div>
+        <div class="tool"><span class="tool-dot"></span>Google Ads</div>
+        <div class="tool"><span class="tool-dot"></span>LinkedIn Ads</div>
+        <div class="tool"><span class="tool-dot"></span>Google Analytics</div>
+        <div class="tool"><span class="tool-dot"></span>Looker Studio</div>
+        <div class="tool"><span class="tool-dot"></span>SEMrush</div>
+        <div class="tool"><span class="tool-dot"></span>HubSpot</div>
+        <div class="tool"><span class="tool-dot"></span>Meta Ads</div>
+        <div class="tool"><span class="tool-dot"></span>Search Console</div>
+        <div class="tool"><span class="tool-dot"></span>Figma</div>
+        <div class="tool"><span class="tool-dot"></span>Power BI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CASOS ── -->
+<section id="casos">
+  <div class="container">
+    <p class="sec-label reveal" data-i="sec_casos">Casos de éxito</p>
+    <div class="casos-grid">
+
+      <div class="caso reveal">
+        <p class="caso-n">01</p>
+        <p class="caso-title" data-i="c1_title">Campaña de demanda B2B para el mercado Ibero-Americano</p>
+        <div class="caso-steps">
+          <div class="caso-step"><span class="step-tag" data-i="lbl_challenge">Desafío</span><p class="step-txt" data-i="c1_prob">Generar demanda calificada para soluciones de IA en un mercado con bajo nivel de awareness.</p></div>
+          <div class="caso-step"><span class="step-tag" data-i="lbl_solution">Solución</span><p class="step-txt" data-i="c1_sol">Estrategia omnicanal (LinkedIn Ads + Google Ads + orgánico) con segmentación por cargo e industria.</p></div>
+        </div>
+        <div class="caso-result">
+          <div class="res-num">+40%</div>
+          <div class="res-lbl" data-i="c1_res">crecimiento en alcance orgánico y followers en el primer trimestre</div>
+        </div>
+      </div>
+
+      <div class="caso reveal d1">
+        <p class="caso-n">02</p>
+        <p class="caso-title" data-i="c2_title">Implementación de Marketing Automation global</p>
+        <div class="caso-steps">
+          <div class="caso-step"><span class="step-tag" data-i="lbl_challenge">Desafío</span><p class="step-txt" data-i="c2_prob">Base de datos fragmentada en múltiples regiones, sin flujos de nurturing ni lead scoring definidos.</p></div>
+          <div class="caso-step"><span class="step-tag" data-i="lbl_solution">Solución</span><p class="step-txt" data-i="c2_sol">Arquitectura de automatización en Marketo + Salesforce con scoring por comportamiento e industria.</p></div>
+        </div>
+        <div class="caso-result">
+          <div class="res-num">3×</div>
+          <div class="res-lbl" data-i="c2_res">mejora en conversión de MQL a SQL en 6 meses</div>
+        </div>
+      </div>
+
+      <div class="caso reveal d2">
+        <p class="caso-n">03</p>
+        <p class="caso-title" data-i="c3_title">Performance internacional US + EU + LATAM</p>
+        <div class="caso-steps">
+          <div class="caso-step"><span class="step-tag" data-i="lbl_challenge">Desafío</span><p class="step-txt" data-i="c3_prob">Escalar campañas de paid media en 3 regiones con presupuestos diferenciados y KPIs distintos.</p></div>
+          <div class="caso-step"><span class="step-tag" data-i="lbl_solution">Solución</span><p class="step-txt" data-i="c3_sol">Framework de reporting unificado con dashboards por región (CAC, LTV, ROAS) y optimización semanal.</p></div>
+        </div>
+        <div class="caso-result">
+          <div class="res-num">↓35%</div>
+          <div class="res-lbl" data-i="c3_res">reducción en CAC manteniendo volumen de leads</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ── -->
+<section id="contacto">
+  <div class="container">
+    <div class="contacto-inner">
+      <p class="cta-eye reveal" data-i="cta_eye">¿Trabajamos juntos?</p>
+      <h2 class="cta-h2 reveal d1" data-i="cta_h2">Hablemos de tu <em>próximo</em> proyecto</h2>
+      <p class="cta-sub reveal d2" data-i="cta_sub">Si buscás a alguien que entienda tanto la estrategia como la ejecución, y que convierta datos en decisiones de negocio, estoy disponible para charlar.</p>
+      <div class="cta-links reveal d3">
+        <a href="mailto:sofiaferrario1@hotmail.com" class="cta-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          sofiaferrario1@hotmail.com
+        </a>
+        <a href="https://linkedin.com/in/sofiaferrario" target="_blank" rel="noopener" class="cta-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="tel:+5491141771063" class="cta-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 5.99 5.99l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +54 9 11 4177 1063
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p data-i="footer_copy">© 2026 Sofía Ferrario — Digital Marketing Leader</p>
+  <p><a href="#hero" data-i="footer_back">↑ Volver arriba</a></p>
+</footer>
+
+<button class="go-top" id="goTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+// ── i18n dictionary ────────────────────────────────────────────────────────
+const i18n = {
+  es: {
+    nav_sobre: "Sobre mí", nav_exp: "Experiencia", nav_skills: "Skills",
+    nav_casos: "Proyectos", nav_cta: "Contactar",
+    hero_available: "Disponible para nuevos proyectos",
+    hero_title: "Digital Marketing Leader",
+    hero_claim: "Convierto <strong>estrategia en revenue</strong>. Más de 7 años liderando campañas B2B, automatización de marketing y growth para mercados de EE. UU., Europa y LATAM.",
+    hero_cta1: "Ver experiencia", hero_cta2: "Contactar",
+    stat1_badge: "Trayectoria", stat1_lbl: "años en marketing digital B2B",
+    stat2_badge: "Mercados",    stat2_lbl: "regiones: LATAM, EE. UU. y Europa",
+    stat3_badge: "Stack",       stat3_lbl: "herramientas de marketing tech",
+    stat4_badge: "Foco",        stat4_lbl: "métricas, performance y resultados de negocio",
+    sec_sobre: "Sobre mí", sec_exp: "Experiencia", sec_skills: "Skills",
+    sec_casos: "Casos de éxito",
+    sobre_h2: "Data‑driven<br>por <em>naturaleza</em>",
+    sobre_p1: "Soy Sofía Ferrario, Líder de Marketing Digital con más de 7 años de experiencia construyendo estrategias omnicanal que conectan marca, demanda y negocio. Me especializo en ecosistemas <strong>B2B complejos</strong>, donde cada campaña necesita hablarle tanto a un director de IT como a un CFO.",
+    sobre_p2: "Mi enfoque combina pensamiento estratégico con ejecución técnica: diseño <strong>funnels de conversión completos</strong>, implemento flujos de automatización en Marketo + Salesforce, y traduzco métricas en narrativas de impacto para el directorio.",
+    sobre_p3: "Actualmente liderando marketing digital en <strong>EPAM NEORIS</strong> para el mercado Ibero-Americano, con foco en campañas de demanda calificada y posicionamiento de marca en IA y transformación digital.",
+    e1_role: "Líder de Marketing Digital", e1_date: "Feb 2025 – Presente",
+    e1_b1: "Liderazgo de estrategia omnicanal (Social, Paid, Web) para campañas globales de IA y transformación digital.",
+    e1_b2: "Diseño de funnels de conversión end-to-end orientados a <strong>generación de demanda calificada</strong> en el mercado Ibero-Americano.",
+    e1_b3: "Gestión de performance: monitoreo de ROI, atribución multicanal y optimización continua basada en datos.",
+    e1_b4: "Producción de thought leadership y contenido estratégico en LinkedIn Ads y Google Ads.",
+    e2_role: "Líder de Marketing Digital", e2_date: "Ago 2024 – Feb 2025",
+    e2_b1: "Implementación de flujos de <strong>Marketing Automation (Marketo + Salesforce)</strong> para nutrición global de base de datos.",
+    e2_b2: "Diseño de modelos de <strong>lead scoring y nurturing</strong> que mejoraron la conversión marketing → ventas.",
+    e2_b3: "Tableros de control con KPIs estratégicos (CAC, LTV, ROAS) presentados a nivel directivo.",
+    e3_role: "Responsable de Comunicación y Marketing Internacional", e3_date: "May 2022 – Feb 2025",
+    e3_b1: "Dirección de estrategia de marketing y comunicación para <strong>EE. UU., Europa y LATAM</strong>.",
+    e3_b2: "Full-funnel: captación, nutrición y seguimiento de leads internacionales con CRM y Automation.",
+    e3_b3: "Coordinación de eventos internacionales y activos de comunicación para soporte de ventas globales.",
+    e4_role: "Analista de Comunicación y Marketing Internacional", e4_date: "Dic 2020 – May 2022",
+    e4_b1: "Soporte en estrategia digital, SEM, relaciones públicas y métricas de campaña en mercados internacionales.",
+    e5_role: "Especialista en Gestión de Ventas & Analista de Marketing", e5_date: "Sep 2019 – Dic 2020",
+    e5_b1: "Gestión de relaciones comerciales con distribuidores y retailers; análisis de ventas y ROI.",
+    e5_b2: "Planificación de eventos, seguimiento de oportunidades y comunicación digital para el equipo comercial.",
+    e6_role: "Analista de Marketing", e6_date: "Feb – Jul 2019",
+    e6_b1: "Creación de contenido web, newsletter y estrategia de redes sociales para institución educativa en España.",
+    sk1_title: "Performance & Paid", sk2_title: "Automation & CRM",
+    sk3_title: "Analytics & Estrategia", sk3_b3n: "Estrategia B2B",
+    expert: "Expert", advanced: "Advanced",
+    tools_h: "Stack de herramientas",
+    c1_title: "Campaña de demanda B2B para el mercado Ibero-Americano",
+    c1_prob: "Generar demanda calificada para soluciones de IA en un mercado con bajo nivel de awareness.",
+    c1_sol: "Estrategia omnicanal (LinkedIn Ads + Google Ads + orgánico) con segmentación por cargo e industria.",
+    c1_res: "crecimiento en alcance orgánico y followers en el primer trimestre",
+    c2_title: "Implementación de Marketing Automation global",
+    c2_prob: "Base de datos fragmentada en múltiples regiones, sin flujos de nurturing ni lead scoring definidos.",
+    c2_sol: "Arquitectura de automatización en Marketo + Salesforce con scoring por comportamiento e industria.",
+    c2_res: "mejora en conversión de MQL a SQL en 6 meses",
+    c3_title: "Performance internacional US + EU + LATAM",
+    c3_prob: "Escalar campañas de paid media en 3 regiones con presupuestos diferenciados y KPIs distintos.",
+    c3_sol: "Framework de reporting unificado con dashboards por región (CAC, LTV, ROAS) y optimización semanal.",
+    c3_res: "reducción en CAC manteniendo volumen de leads",
+    lbl_challenge: "Desafío", lbl_solution: "Solución",
+    cta_eye: "¿Trabajamos juntos?",
+    cta_h2: "Hablemos de tu <em>próximo</em> proyecto",
+    cta_sub: "Si buscás a alguien que entienda tanto la estrategia como la ejecución, y que convierta datos en decisiones de negocio, estoy disponible para charlar.",
+    footer_copy: "© 2026 Sofía Ferrario — Digital Marketing Leader",
+    footer_back: "↑ Volver arriba",
+  },
+  en: {
+    nav_sobre: "About", nav_exp: "Experience", nav_skills: "Skills",
+    nav_casos: "Projects", nav_cta: "Contact",
+    hero_available: "Open to new opportunities",
+    hero_title: "Digital Marketing Leader",
+    hero_claim: "I turn <strong>strategy into revenue</strong>. 7+ years leading B2B campaigns, marketing automation and growth across the US, Europe and LATAM.",
+    hero_cta1: "See experience", hero_cta2: "Get in touch",
+    stat1_badge: "Track record",  stat1_lbl: "years in B2B digital marketing",
+    stat2_badge: "Markets",       stat2_lbl: "regions managed: LATAM, US & EU",
+    stat3_badge: "Stack",         stat3_lbl: "marketing tech tools mastered",
+    stat4_badge: "Focus",         stat4_lbl: "metrics, performance and business results",
+    sec_sobre: "About me", sec_exp: "Experience", sec_skills: "Skills",
+    sec_casos: "Case studies",
+    sobre_h2: "Data‑driven<br>by <em>nature</em>",
+    sobre_p1: "I'm Sofía Ferrario, a Digital Marketing Leader with 7+ years building omnichannel strategies that connect brand, demand and business goals. I specialize in <strong>complex B2B ecosystems</strong> where campaigns must speak to both an IT director and a CFO.",
+    sobre_p2: "My approach blends strategic thinking with technical execution: I design <strong>end-to-end conversion funnels</strong>, implement automation workflows in Marketo + Salesforce, and translate metrics into executive-level impact narratives.",
+    sobre_p3: "Currently leading digital marketing at <strong>EPAM NEORIS</strong> for the Ibero-American market, focused on qualified demand generation and brand positioning in AI and digital transformation.",
+    e1_role: "Digital Marketing Leader", e1_date: "Feb 2025 – Present",
+    e1_b1: "Led omnichannel strategy (Social, Paid, Web) for global AI and digital transformation campaigns.",
+    e1_b2: "Designed end-to-end conversion funnels for <strong>qualified demand generation</strong> in the Ibero-American market.",
+    e1_b3: "Performance management: ROI monitoring, multi-touch attribution and continuous data-driven optimization.",
+    e1_b4: "Produced thought leadership content and strategic assets for LinkedIn Ads and Google Ads.",
+    e2_role: "Digital Marketing Leader", e2_date: "Aug 2024 – Feb 2025",
+    e2_b1: "Implemented <strong>Marketing Automation (Marketo + Salesforce)</strong> workflows for global database nurturing.",
+    e2_b2: "Designed <strong>lead scoring and nurturing</strong> models that improved marketing-to-sales conversion.",
+    e2_b3: "Built executive dashboards tracking strategic KPIs (CAC, LTV, ROAS) for C-level reporting.",
+    e3_role: "International Communications & Marketing Manager", e3_date: "May 2022 – Feb 2025",
+    e3_b1: "Directed marketing and communications strategy for <strong>US, Europe and LATAM</strong>.",
+    e3_b2: "Full-funnel execution: lead capture, nurturing and follow-up with CRM and Automation.",
+    e3_b3: "Coordinated international events and communications assets for global sales support.",
+    e4_role: "International Marketing & Communications Analyst", e4_date: "Dec 2020 – May 2022",
+    e4_b1: "Supported digital strategy, SEM, PR and campaign reporting across international markets.",
+    e5_role: "Sales Management Specialist & Marketing Analyst", e5_date: "Sep 2019 – Dec 2020",
+    e5_b1: "Managed commercial relationships with distributors and retailers; sales and ROI analysis.",
+    e5_b2: "Event planning, opportunity tracking and digital communication for the commercial team.",
+    e6_role: "Marketing Analyst", e6_date: "Feb – Jul 2019",
+    e6_b1: "Content creation for website and newsletter, and social media strategy for an educational institution in Spain.",
+    sk1_title: "Performance & Paid", sk2_title: "Automation & CRM",
+    sk3_title: "Analytics & Strategy", sk3_b3n: "B2B Strategy",
+    expert: "Expert", advanced: "Advanced",
+    tools_h: "Tool stack",
+    c1_title: "B2B demand campaign for the Ibero-American market",
+    c1_prob: "Generate qualified demand for AI solutions in a market with low brand awareness.",
+    c1_sol: "Omnichannel strategy (LinkedIn Ads + Google Ads + organic) with role- and industry-based segmentation.",
+    c1_res: "organic reach and follower growth in the first quarter",
+    c2_title: "Global Marketing Automation implementation",
+    c2_prob: "Fragmented database across multiple regions, with no nurturing flows or lead scoring in place.",
+    c2_sol: "Automation architecture in Marketo + Salesforce with behavior- and industry-based scoring.",
+    c2_res: "improvement in MQL-to-SQL conversion in 6 months",
+    c3_title: "International performance strategy US + EU + LATAM",
+    c3_prob: "Scale paid media campaigns across 3 regions with different budgets and market-specific KPIs.",
+    c3_sol: "Unified reporting framework with regional dashboards (CAC, LTV, ROAS) and weekly optimization.",
+    c3_res: "reduction in CAC while maintaining lead volume",
+    lbl_challenge: "Challenge", lbl_solution: "Solution",
+    cta_eye: "Let's work together",
+    cta_h2: "Tell me about your <em>next</em> project",
+    cta_sub: "If you're looking for someone who understands both strategy and execution — and can turn data into business decisions — I'd love to connect.",
+    footer_copy: "© 2026 Sofía Ferrario — Digital Marketing Leader",
+    footer_back: "↑ Back to top",
+  }
+};
+
+// ── Language switcher ──────────────────────────────────────────────────────
+let currentLang = 'es';
+
+function setLang(lang) {
+  currentLang = lang;
+  const dict = i18n[lang];
+
+  // update all data-i elements
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  // update html lang attr & page title
+  document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+  document.title = lang === 'es'
+    ? 'Sofía Ferrario — Digital Marketing Leader'
+    : 'Sofía Ferrario — Digital Marketing Leader';
+
+  // toggle button states
+  ['es','en'].forEach(l => {
+    document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+    const mb = document.getElementById('mob-' + l);
+    if (mb) mb.classList.toggle('active', l === lang);
+  });
+}
+
+// ── Nav scroll ────────────────────────────────────────────────────────────
+const navEl = document.getElementById('nav');
+const goTop = document.getElementById('goTop');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 40);
+  goTop.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+
+// ── Mobile menu ───────────────────────────────────────────────────────────
+const hamBtn = document.getElementById('ham');
+const mobMenu = document.getElementById('mob');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobMenu.classList.toggle('open');
+});
+function closeMob() {
+  hamBtn.classList.remove('open');
+  mobMenu.classList.remove('open');
+}
+
+// ── Scroll reveal ─────────────────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revObs.observe(el));
+
+// ── Skill bars ────────────────────────────────────────────────────────────
+document.querySelectorAll('.sk-fill').forEach(bar => {
+  bar.style.width = (parseFloat(bar.dataset.w) * 100) + '%';
+  bar.style.transform = 'scaleX(0)';
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); obs.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  obs.observe(bar);
+});
+</script>
+
+</body>
+</html>
